@@ -1,0 +1,27 @@
+<h2>Greeting</h2>
+
+<ul class="choices">
+  @for (greeting of greetings(); track greeting.id) {
+    <li>
+      <label>
+        <input
+          type="radio"
+          name="greeting"
+          [checked]="greeting.id === selectedId()"
+          (change)="choose(greeting)"
+        />
+        {{ greeting.text }}
+      </label>
+    </li>
+  }
+</ul>
+
+<form (ngSubmit)="add()">
+  <input
+    type="text"
+    name="newGreeting"
+    placeholder="New greeting"
+    [(ngModel)]="newText"
+  />
+  <button type="submit">Add greeting</button>
+</form>

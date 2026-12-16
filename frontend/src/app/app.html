@@ -1,0 +1,6 @@
+<h1 class="message">{{ message() }}</h1>
+
+<div class="panels">
+  <app-greeting-list (greetingChosen)="greeting.set($event)" />
+  <app-world-list (worldChosen)="world.set($event)" />
+</div>

@@ -1,0 +1,27 @@
+<h2>World</h2>
+
+<ul class="choices">
+  @for (world of worlds(); track world.id) {
+    <li>
+      <label>
+        <input
+          type="radio"
+          name="world"
+          [checked]="world.id === selectedId()"
+          (change)="choose(world)"
+        />
+        {{ world.name }}
+      </label>
+    </li>
+  }
+</ul>
+
+<form (ngSubmit)="add()">
+  <input
+    type="text"
+    name="newWorld"
+    placeholder="New world"
+    [(ngModel)]="newName"
+  />
+  <button type="submit">Add world</button>
+</form>
