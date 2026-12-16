@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TestingIA — Greeting Composer</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Greeting Composer</h1>
+      <p class="subtitle">A modular monolith in Rust — Greeting module + World module.</p>
+
+      <section class="message" aria-live="polite">
+        <span id="message">Loading…</span>
+      </section>
+
+      <section class="picker">
+        <h2>Greeting</h2>
+        <label for="greeting-select">Choose a greeting</label>
+        <select id="greeting-select"></select>
+        <form id="add-greeting-form">
+          <input
+            id="new-greeting"
+            type="text"
+            placeholder="New greeting, e.g. Howdy"
+            maxlength="64"
+            required
+          />
+          <button type="submit">Add greeting</button>
+        </form>
+      </section>
+
+      <section class="picker">
+        <h2>World</h2>
+        <label for="world-select">Choose a world</label>
+        <select id="world-select"></select>
+        <form id="add-world-form">
+          <input
+            id="new-world"
+            type="text"
+            placeholder="New world, e.g. Mars"
+            maxlength="64"
+            required
+          />
+          <button type="submit">Add world</button>
+        </form>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
