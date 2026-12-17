@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modular Monolith Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Modular Monolith Demo</h1>
+            <p class="subtitle">A Rust reference implementation</p>
+        </header>
+
+        <main>
+            <section class="greeting-display">
+                <h2>Current Message</h2>
+                <div id="message-display" class="message">
+                    <span id="greeting-text"></span><span id="world-text"></span>
+                </div>
+            </section>
+
+            <section class="controls">
+                <div class="control-group">
+                    <h3>Select Greeting</h3>
+                    <select id="greeting-select">
+                        <option value="" disabled selected>Choose a greeting...</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <h3>Select World</h3>
+                    <select id="world-select">
+                        <option value="" disabled selected>Choose a world...</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="add-section">
+                <h2>Add New Entry</h2>
+                <div class="add-forms">
+                    <div class="add-form">
+                        <h3>Add Greeting</h3>
+                        <form id="add-greeting-form">
+                            <input type="text" id="new-greeting" placeholder="Enter greeting text..." required>
+                            <button type="submit">Add Greeting</button>
+                        </form>
+                    </div>
+                    <div class="add-form">
+                        <h3>Add World</h3>
+                        <form id="add-world-form">
+                            <input type="text" id="new-world" placeholder="Enter world name..." required>
+                            <button type="submit">Add World</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Modules: Greeting & World | Architecture: Modular Monolith with Clean Architecture</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
