@@ -1,0 +1,28 @@
+/* Styles of the shell's own view: the composed message and the layout that
+   hosts the two module panels. Everything inside a panel is styled by its
+   own library. */
+
+.message {
+  text-align: center;
+  font-size: 2rem;
+  background: #ffffff;
+  border: 1px solid #dcdde4;
+  border-radius: 12px;
+  padding: 2rem 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.panels {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.panel {
+  flex: 1 1 280px;
+  background: #ffffff;
+  border: 1px solid #dcdde4;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}

@@ -1,0 +1,36 @@
+<h2>World</h2>
+
+@if (loading()) {
+  <p class="status">Loading…</p>
+} @else {
+  <ul class="choices">
+    @for (world of worlds(); track world.id) {
+      <li>
+        <label>
+          <input
+            type="radio"
+            name="world"
+            [checked]="world.id === selectedId()"
+            (change)="choose(world)"
+          />
+          {{ world.name }}
+        </label>
+      </li>
+    }
+  </ul>
+
+  <form (ngSubmit)="add()">
+    <input
+      type="text"
+      name="newWorld"
+      placeholder="New world"
+      aria-label="New world"
+      [(ngModel)]="newName"
+    />
+    <button type="submit">Add world</button>
+  </form>
+}
+
+@if (error(); as message) {
+  <p class="error">{{ message }}</p>
+}

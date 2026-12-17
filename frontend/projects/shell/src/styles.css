@@ -1,0 +1,15 @@
+/* Global styles of the shell: page base only. Component styles live in the
+   components that own them. */
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: #f5f6fa;
+  color: #1f2430;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
