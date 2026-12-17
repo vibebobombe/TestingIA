@@ -1,0 +1,6 @@
+/* Styles owned by the World module alone. Shared primitives (layout,
+   forms, buttons) live in the shell's app.css. */
+
+#world-panel h2 {
+  color: #16a085;
+}

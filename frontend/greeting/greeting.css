@@ -1,0 +1,6 @@
+/* Styles owned by the Greeting module alone. Shared primitives (layout,
+   forms, buttons) live in the shell's app.css. */
+
+#greeting-panel h2 {
+  color: #4f6df5;
+}
