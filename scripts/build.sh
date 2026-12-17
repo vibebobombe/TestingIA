@@ -23,13 +23,13 @@ run() {
 REPOSITORY_ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$REPOSITORY_ROOT"
 
-step "1/5 Check prerequisites"
+step "1/6 Check prerequisites"
 run command -v cargo
 run cargo --version
 run command -v npm
 run npm --version
 
-step "2/5 Enforce module boundaries in the frontend"
+step "2/6 Enforce module boundaries in the frontend"
 # Modules must not reach into each other: a greeting file must never mention
 # the world module and vice versa. Only the shell (projects/shell) may know
 # both.
@@ -43,7 +43,7 @@ if grep -rni "greeting" frontend/projects/world/src; then
 fi
 echo "OK: greeting/ and world/ reference only themselves."
 
-step "3/5 Install the frontend dependencies"
+step "3/6 Install the frontend dependencies"
 cd frontend
 if [ -f package-lock.json ]; then
     run npm ci
@@ -51,12 +51,16 @@ else
     run npm install
 fi
 
-step "4/5 Build the frontend (module libraries + shell, one bundle)"
+step "4/6 Build the frontend (module libraries + shell, one bundle)"
 run npx ng build shell
 
-step "5/5 Build the single binary (cargo)"
+step "5/6 Build the greeting widget (the reusable Greeting UI for other-app/)"
+run npx ng build greeting-widget
+
+step "6/6 Build the single binary (cargo)"
 cd "$REPOSITORY_ROOT"
 run cargo build
 
 printf '\nBuild complete. Run "./scripts/dev.sh" to start the application,\n'
-printf 'then open http://localhost:8080\n'
+printf 'then open http://localhost:8080 (or "node other-app/server.mjs" for the\n'
+printf 'second application that reuses the Greeting UI).\n'

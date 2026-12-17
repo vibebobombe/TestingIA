@@ -153,6 +153,32 @@ backend:
 - Panels handle their own loading and error states and show failures inline;
   the shell shows `Loading…` until both modules have reported a choice.
 
+### 5. Reusing a module's UI in another application (`other-app/`)
+
+The library-per-module layout makes the Greeting UI a package, so another
+application can embed it instead of rebuilding forms and buttons.
+[`other-app/`](other-app) is the demonstration: a deliberately minimal server
+(one file, no framework, no architecture) that serves a single page with its
+own title and embeds the Greeting UI. Three pieces make it work:
+
+- `frontend/projects/greeting-widget` compiles the `GreetingList` component —
+  the very same one the shell uses, untouched — into a framework-agnostic
+  **custom element** (`<greeting-panel>`) via Angular Elements
+  (`scripts/build.sh` step 5). Any HTML page can embed it.
+- `other-app/server.mjs` serves its page and the widget's files, and forwards
+  every `/api` request to the TestingIA server, so the reused panel keeps the
+  same relative URLs as inside TestingIA.
+- The consequence is intended: **the other application does not work unless
+  the TestingIA server is running** — it owns no greetings data, it only
+  reuses the UI and the module's API.
+
+What the other application had to write: one HTML page and ~100 lines of
+server. What it did not have to write: the greetings form, buttons, list
+rendering, selection handling, loading and error states — all of that came
+with the reused component. The shell's message composition is deliberately
+not part of the widget: a host that wants it composes it itself from the
+panel's `greetingChosen` event.
+
 ## Decisions made, and why
 
 - **Where the message is composed — in the frontend shell.** The

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Another application</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <style>
+      /* Page chrome owned by this application, not by the reused panel. */
+      body {
+        font-family: system-ui, sans-serif;
+        margin: 0;
+        background: #fdf3e7;
+        color: #4a3b28;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid #e5d5bd;
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+      }
+      p.note {
+        background: #fff8ee;
+        border: 1px dashed #d8c39e;
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Another application</h1>
+      <p class="note">
+        This page belongs to another application. The greetings panel below is
+        the Greeting UI of TestingIA, reused as a component; the data comes
+        from the TestingIA server, reached through the <code>/api</code> proxy
+        of this little server. Stop the TestingIA server and the panel stops
+        working.
+      </p>
+      <section class="panel">
+        <greeting-panel></greeting-panel>
+      </section>
+    </main>
+    <script src="/polyfills.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>

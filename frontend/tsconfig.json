@@ -46,6 +46,9 @@
     },
     {
       "path": "./projects/shell/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/greeting-widget/tsconfig.app.json"
     }
   ]
 }
